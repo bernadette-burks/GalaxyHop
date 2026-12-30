@@ -1,0 +1,198 @@
+<!-- File: index.html -->
+<!-- Program: GalaxyHop -->
+<!-- Author: Bernadette Burks -->
+<!-- Created: 5-17-2026 -->
+<!-- Description: Home page content for the GalaxyHop Dashboard -->
+
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101012">
+  <title>GalaxyHop — Mission Control</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script
+    type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+  <script type="module" src="/app.js"></script>
+</head>
+
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="GalaxyHop home"><span class="brand-orbit">✳</span><span>GALAXY<span
+            class="pink">HOP</span></span></a>
+      <div class="mission-label"><span class="live-dot"></span> SOL SYSTEM / FIELD NOTES</div>
+      <div class="top-right"><span id="clock">--:-- UTC</span><button id="settings-open" class="icon-button"
+          aria-label="API settings">⚙</button></div>
+    </header>
+    <main id="top">
+      <section class="heading-row">
+        <div>
+          <div class="eyebrow">INTERPLANETARY EXPLORATION · 01</div>
+          <h1>Choose your <em>next stop.</em></h1>
+          <p class="subhead">A closer look at the worlds around us.</p>
+        </div>
+        <div class="header-stat"><span>DESTINATIONS</span><strong id="body-count">—</strong><small>catalogued
+            bodies</small></div>
+      </section>
+      <section class="dashboard">
+        <article class="viewer panel">
+          <div class="panel-head">
+            <div><span class="eyebrow">INTERACTIVE VIEWER</span>
+              <h2 id="viewer-title">Hyperion</h2>
+            </div>
+            <div class="view-controls"><button id="view-reset" class="small-control">⟲ <span>RESET</span></button><span
+                class="drag-hint">DRAG TO ROTATE</span></div>
+          </div>
+          <div id="planet-stage" class="planet-stage">
+            <div class="stage-grid"></div>
+            <div class="loading" id="viewer-loading">INITIALIZING VIEWPORT…</div>
+            <div class="stage-corner">3D / LIVE</div>
+          </div>
+          <div class="viewer-caption"><span><i class="pink">●</i> <b id="viewer-name">HYPERION</b> <span
+                id="viewer-type">SATURNIAN MOON</span></span><span class="viewer-caption-right">WEBGL SCENE
+              <i>↗</i></span></div>
+        </article>
+        <article class="explorer panel">
+          <div class="panel-head">
+            <div><span class="eyebrow">PLANET EXPLORER</span>
+              <h2>World profile</h2>
+            </div>
+            <div class="profile-actions"><button id="image-search" class="text-button">NASA IMAGES ↗</button><span
+                class="index-pill" id="body-index">01 / 00</span></div>
+          </div>
+          <label class="select-wrap"><span class="sr-only">Select celestial body</span><select
+              id="body-select"></select><span class="select-arrow">⌄</span></label>
+          <div class="data-grid">
+            <div class="data-cell"><span>GRAVITY</span><strong id="gravity">—</strong><small>m/s²</small></div>
+            <div class="data-cell"><span>MEAN TEMP.</span><strong id="temperature">—</strong><small>°C ·
+                estimated</small></div>
+            <div class="data-cell"><span>ATMOSPHERE</span><strong class="data-text"
+                id="atmosphere">—</strong><small>composition</small></div>
+            <div class="data-cell"><span>RADIATION</span><strong class="data-text"
+                id="radiation">—</strong><small>relative exposure</small></div>
+            <div class="data-cell"><span>DAY LENGTH</span><strong class="data-text" id="day-length">—</strong><small>one
+                rotation</small></div>
+            <div class="data-cell"><span>SURVIVABILITY</span><strong id="survivability">—</strong><small>educational
+                index</small></div>
+          </div>
+          <div class="fact-box"><span class="fact-mark">✳</span>
+            <div><span class="eyebrow">QUICK FIELD NOTE</span>
+              <p id="fact">Loading the catalog…</p>
+            </div>
+          </div>
+        </article>
+        <article class="simulator panel">
+          <div class="panel-head">
+            <div><span class="eyebrow">AVATAR SIMULATION</span>
+              <h2>Your body, elsewhere</h2>
+            </div><span class="sim-icon">↗</span>
+          </div>
+          <div class="input-row"><label>EARTH WEIGHT<input id="weight-input" type="number" min="1" max="500"
+                value="150"><span>lb</span></label><label>JUMP HEIGHT<input id="jump-input" type="number" min="1"
+                max="100" value="18"><span>in</span></label></div>
+          <div class="simulation-result">
+            <div><span>YOUR WEIGHT HERE</span><strong id="local-weight">—</strong><small>pounds</small></div>
+            <div class="result-divider"></div>
+            <div><span>JUMP HEIGHT</span><strong id="local-jump">—</strong><small>inches</small></div>
+            <div class="jump-graphic"><span id="jump-meter"></span><i>↑</i></div>
+          </div>
+          <div class="sim-note">Gravity comparison · Earth baseline 9.81 m/s²</div>
+        </article>
+        <article class="environment panel">
+          <div class="panel-head">
+            <div><span class="eyebrow">WEATHER + ENVIRONMENT</span>
+              <h2>Surface conditions</h2>
+            </div><span class="weather-glyph">☼</span>
+          </div>
+          <div class="weather-top">
+            <div><strong id="weather-temp">—</strong><span>°C</span>
+              <p>Typical surface temperature</p>
+            </div>
+            <div class="weather-orb" id="weather-orb">☾</div>
+          </div>
+          <div class="env-bar">
+            <div><span>ATMOSPHERIC PRESSURE</span><b id="pressure-label">—</b></div>
+            <div class="bar-track"><i id="pressure-bar"></i></div>
+          </div>
+          <div class="env-bar">
+            <div><span>HUMAN COMFORT</span><b id="comfort-label">—</b></div>
+            <div class="bar-track"><i id="comfort-bar"></i></div>
+          </div>
+          <p class="educational-note">Illustrative climate profile. Conditions vary by location and season.</p>
+        </article>
+        <article class="nasa panel">
+          <div class="panel-head">
+            <div><span class="eyebrow">NASA OPEN API</span>
+              <h2>From the archive</h2>
+            </div><button id="apod-refresh" class="text-button">NEW IMAGE ↻</button>
+          </div>
+          <div class="apod-content">
+            <div class="apod-image-wrap"><img id="apod-image" alt="NASA Astronomy Picture of the Day">
+              <div class="image-placeholder" id="apod-placeholder">✳</div>
+            </div>
+            <div class="apod-copy"><span class="apod-date" id="apod-date">FETCHING TODAY’S IMAGE</span>
+              <h3 id="apod-title">Looking up…</h3>
+              <p id="apod-explanation">The NASA Astronomy Picture of the Day arrives here when the API is reachable.</p>
+              <a id="apod-link" href="https://apod.nasa.gov/apod/astropix.html" target="_blank" rel="noreferrer">VIEW
+                NASA ENTRY ↗</a>
+            </div>
+          </div>
+          <div class="rover-strip"><span class="rover-symbol">◉</span>
+            <div><b>MARS ROVER PHOTOS</b><small id="rover-status">Curiosity · sol 1000</small></div><button
+              id="rover-load" class="rover-button">LOAD PHOTOS <span>↗</span></button>
+          </div>
+        </article>
+      </section>
+      <footer><span>GALAXYHOP <b>·</b> A SMALL STEP THROUGH OUR SOLAR SYSTEM</span><span>BUILT FOR CURIOSITY
+          <i>✳</i></span></footer>
+    </main>
+  </div>
+  <dialog id="settings-dialog">
+    <form method="dialog" class="settings-card">
+      <div class="panel-head">
+        <div><span class="eyebrow">CONNECTION</span>
+          <h2>NASA API key</h2>
+        </div><button class="icon-button" aria-label="Close settings">×</button>
+      </div>
+      <p>GalaxyHop uses NASA’s public API. DEMO_KEY is used by default and has lower request limits.</p><label
+        class="api-label">OPTIONAL PERSONAL KEY<input id="api-key" type="password"
+          placeholder="Paste NASA API key"></label>
+      <div class="settings-actions"><a href="https://api.nasa.gov/" target="_blank" rel="noreferrer">GET A FREE KEY
+          ↗</a><button id="save-key" class="pink-button" value="save">SAVE KEY</button></div>
+    </form>
+  </dialog>
+  <dialog id="rover-dialog">
+    <div class="rover-modal">
+      <div class="panel-head">
+        <div><span class="eyebrow">MARS ROVER / CURIOSITY</span>
+          <h2>Surface captures</h2>
+        </div><button id="rover-close" class="icon-button">×</button>
+      </div>
+      <div id="rover-gallery" class="rover-gallery">
+        <p>Fetching rover images…</p>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="images-dialog">
+    <div class="rover-modal">
+      <div class="panel-head">
+        <div><span class="eyebrow">NASA IMAGE LIBRARY</span>
+          <h2 id="images-title">World imagery</h2>
+        </div><button id="images-close" class="icon-button">×</button>
+      </div>
+      <div id="images-gallery" class="rover-gallery">
+        <p>Searching the NASA image library…</p>
+      </div>
+    </div>
+  </dialog>
+</body>
+
+</html>
