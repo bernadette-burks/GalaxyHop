@@ -1,6 +1,8 @@
-# planets.py (database layer)
-# Bernadette Burks
-# May 17, 2026
+# File: planets.py 
+# Program: GalaxyHop 
+# Author: Bernadette Burks 
+# Created: 5-17-2026 
+# Description: Data for the GalaxyHop Dashboard 
 
 CELESTIAL_BODIES = {
     "mars": {
@@ -818,7 +820,8 @@ CELESTIAL_BODIES = {
     }
 }
 
-print(f"There are currently {len("planets")} planets, {len("moons")} moons, {len("asteroids")} asteroids, and {len("dwarf_planets")} dwarf planets in the database.")
+if __name__ == "__main__":
+    print(f"GalaxyHop catalog: {len(CELESTIAL_BODIES)} celestial bodies.")
 
 # Data Resources:
 # https://nssdc.gsfc.nasa.gov/planetary/factsheet/
