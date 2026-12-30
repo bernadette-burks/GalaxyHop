@@ -1,8 +1,8 @@
-# calculator.py (logic layer)
-# Bernadette Burks
-# May 17, 2026
-
-# “How do we calculate things?”
+# File: calculator.py 
+# Program: GalaxyHop 
+# Author: Bernadette Burks 
+# Created: 5-17-2026 
+# Description: Calculator logic for the GalaxyHop Dashboard 
 
 EARTH_GRAVITY = 9.81
 
