@@ -1,6 +1,8 @@
-# planet_card.py (GUI component layer)
-# Bernadette Burks
-# May 17, 2026
+# File: planet_card.py 
+# Program: GalaxyHop 
+# Author: Bernadette Burks 
+# Created: 5-17-2026 
+# Description: Planet Card Logic for the GalaxyHop Dashboard 
 
 # Reusable GUI component
 

@@ -1,6 +1,8 @@
-# app.py (GUI controller layer)
-# Bernadette Burks
-# May 17, 2026
+# File: app.py 
+# Program: GalaxyHop 
+# Author: Bernadette Burks 
+# Created: 5-17-2026 
+# Description: App GUI Controller for the GalaxyHop Dashboard 
 
 import tkinter as tk
 from src.data.planets import CELESTIAL_BODIES

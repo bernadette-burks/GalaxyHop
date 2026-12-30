@@ -1,7 +1,8 @@
-# styles.py (design layer)
-# Bernadette Burks
-# May 17, 2026
-# Centralized design system for the entire application
+# File: styles.py 
+# Program: GalaxyHop 
+# Author: Bernadette Burks 
+# Created: 5-17-2026 
+# Description: Centralized design system for the GalaxyHop Dashboard 
 
 def get_theme():
     colors = {
@@ -11,8 +12,8 @@ def get_theme():
     }
     
     fonts = {
-        "primary": ("Helvetica", 12),
-        "title": ("Helvetica", 16, "bold")
+        "primary": ("Oberon", 12),
+        "title": ("Oberon", 16, "bold")
     }
     
     sizes = {
