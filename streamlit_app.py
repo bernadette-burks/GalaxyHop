@@ -1,3 +1,9 @@
+# File: streamlit_app.py 
+# Program: GalaxyHop 
+# Author: Bernadette Burks 
+# Created: 5-17-2026 
+# Description: Windowing framework for the GalaxyHop Dashboard
+
 """Streamlit launcher that presents the existing GalaxyHop dashboard full-bleed."""
 
 from __future__ import annotations
